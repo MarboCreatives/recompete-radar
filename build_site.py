@@ -207,6 +207,15 @@ SIGNUP_BUSINESS = ""
 SIGNUP_ADDRESS = ""
 SIGNUP_CONTACT = ""
 
+# Who operates the site, and the licence the source data is published under.
+# Wording confirmed by the lawyer on 2 Dec 2026, the same as the app (Jon,
+# 7 Dec 2026). The page footer and brief.py's footer both use these, so the
+# site and the brief cannot drift apart.
+OPERATOR_LINE = "Canadian Recompete Radar, operated by Jon-Michael McConnell"
+LICENCE_LEAD = "Contains information licensed under the "
+LICENCE_NAME = "Open Government Licence – Canada"
+LICENCE_URL = "https://open.canada.ca/en/open-government-licence-canada"
+
 # The address the double opt-in confirmation is sent from. 17 of the first 32
 # signups never confirmed because the confirmation went out from a free gmail.com
 # address through the mail provider's servers: gmail.com does not authorise those
@@ -1066,9 +1075,10 @@ def page(title: str, desc: str, body: str, depth: int = 0, url: str = "",
 <p>{esc(OPTION_YEARS)}</p>{extra_notes}</div>
 {reviews}
 {signup_block()}
-<footer>Built from the Government of Canada <strong>Proactive Publication of Contracts</strong>
+<footer>{esc(OPERATOR_LINE)}<br>
+Built from the Government of Canada <strong>Proactive Publication of Contracts</strong>
 dataset (contracts over $10,000), Treasury Board of Canada Secretariat.
-Open Government Licence – Canada.<br>
+{esc(LICENCE_LEAD)}<a href="{esc(LICENCE_URL)}">{esc(LICENCE_NAME)}</a>.<br>
 Figures are <strong>total contract value over the full contract term</strong>, not annual
 spend. Only services and construction contracts are shown, where the published
 "Contract Period End Date or Delivery Date" field is defined as the end of the

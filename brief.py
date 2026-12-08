@@ -165,6 +165,12 @@ def render_text(rows: list[dict], as_of: date, business: str, address: str,
              f"at {site}. The site gets changed based on what readers ask for, "
              "so tell me what is missing. Unsubscribe any time using the link "
              "below.")
+    # The operator and licence lines, from build_site so the site and the brief
+    # read the same. The licence's address on its own line, as text has no link.
+    L.append("")
+    L.append(build_site.OPERATOR_LINE)
+    L.append(build_site.LICENCE_LEAD + build_site.LICENCE_NAME)
+    L.append(build_site.LICENCE_URL)
     return "\n".join(L)
 
 
@@ -219,6 +225,10 @@ def render_html(rows: list[dict], as_of: date, business: str, address: str,
 <p style="margin:0;font-size:12px;color:#888">
 You are getting this because you signed up for the weekly brief at recompeteradar.ca. Questions, corrections or suggestions go to {esc(CONTACT_EMAIL)}, and the site gets changed based on what readers ask for. You can
 unsubscribe at any time using the link below.
+</p>
+<p style="margin:6px 0 0;font-size:12px;color:#888">
+{esc(build_site.OPERATOR_LINE)}<br>
+{esc(build_site.LICENCE_LEAD)}<a href="{esc(build_site.LICENCE_URL)}" style="color:#888">{esc(build_site.LICENCE_NAME)}</a>
 </p>
 </div>"""
 
